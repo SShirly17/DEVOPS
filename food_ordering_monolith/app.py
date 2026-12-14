@@ -251,6 +251,11 @@ def logout():
     flash("You have been signed out.", "success")
     return redirect(url_for("home"))
 
+# Initialize database when the application starts
+init_db()
+
 if __name__ == "__main__":
-    init_db()
-    app.run(debug=True, port=5000)
+    import os
+
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", debug=False, port=port)
